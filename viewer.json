@@ -1,0 +1,49 @@
+{
+  "settings": {
+    "fields": [
+      {
+        "id": "header",
+        "type": "boolean",
+        "label": "First row as headers",
+        "description": "Applies to new previews. An open or restored view keeps its own choices.",
+        "default": true
+      },
+      {
+        "id": "delimiter",
+        "type": "select",
+        "label": "Default delimiter",
+        "description": "Applies to new previews. An open or restored view keeps its own choices.",
+        "default": "auto",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Detect automatically"
+          },
+          {
+            "value": "comma",
+            "label": "Comma"
+          },
+          {
+            "value": "tab",
+            "label": "Tab"
+          },
+          {
+            "value": "semicolon",
+            "label": "Semicolon"
+          },
+          {
+            "value": "pipe",
+            "label": "Pipe"
+          }
+        ]
+      }
+    ]
+  },
+  "label": "CSV",
+  "icon": "table",
+  "extensions": [
+    "csv"
+  ],
+  "description": "Inspect delimited data, choose a delimiter and header row, filter records and sort columns.",
+  "guide": "Choose Automatic, Comma, Tab, Semicolon or Pipe. Turn off **First row as headers** to include the first record in your data. Select a row to see its fields. **File order** restores the original order. **Source** shows the original text. These choices leave the file unchanged."
+}

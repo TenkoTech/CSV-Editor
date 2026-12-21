@@ -1,0 +1,114 @@
+{
+  "id": "tenko.viewer.csv",
+  "name": "CSV Viewer",
+  "version": "0.4.3",
+  "description": "Inspect delimited data, choose a delimiter and header row, filter records and sort columns.",
+  "runtime": "wasm",
+  "component": "plugin.component.wasm",
+  "minApiVersion": "1.0.0",
+  "capabilities": {
+    "publicServices": [
+      "folders.read"
+    ],
+    "requireAll": true,
+    "purpose": "Browse and read files in the folder you choose. Refresh the preview when the file changes.",
+    "folders": [
+      {
+        "id": "source",
+        "label": "Source folder",
+        "access": "read-only"
+      }
+    ]
+  },
+  "contributes": {
+    "widgets": [
+      {
+        "id": "viewer",
+        "label": "CSV Viewer",
+        "icon": "table",
+        "menus": [
+          "canvas",
+          "panel"
+        ],
+        "size": {
+          "width": 720,
+          "height": 480
+        }
+      }
+    ],
+    "documentViewer": {
+      "widget": "viewer",
+      "format": "csv",
+      "maxBytes": 1048576
+    },
+    "settings": {
+      "fields": [
+        {
+          "id": "header",
+          "type": "boolean",
+          "label": "First row as headers",
+          "description": "Applies to new previews. An open or restored view keeps its own choices.",
+          "default": true
+        },
+        {
+          "id": "delimiter",
+          "type": "select",
+          "label": "Default delimiter",
+          "description": "Applies to new previews. An open or restored view keeps its own choices.",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe"
+            }
+          ]
+        }
+      ]
+    },
+    "fileHandlers": [
+      {
+        "id": "view-0",
+        "label": "CSV Viewer",
+        "icon": "table",
+        "widget": "viewer",
+        "match": {
+          "extensions": [
+            ".csv"
+          ]
+        }
+      }
+    ],
+    "orchestration": {
+      "intent": "csv-viewer",
+      "description": "Inspect a delimited text table, choose its header or delimiter, and filter or sort its records.",
+      "keywords": [
+        "csv",
+        "tsv",
+        "delimited file",
+        "csv header",
+        "csv delimiter",
+        "comma separated values"
+      ],
+      "domains": [
+        "documents",
+        "vault"
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "tenko-viewer-csv"
+version = "0.4.1"
+edition = "2021"
+publish = false
+
+[lib]
+name = "tenko_plugin"
+crate-type = ["cdylib"]
+
+[dependencies]
+tenko-data-viewer = { path = "sdk" }
+csv = "=1.4.0"
+
+[workspace]
