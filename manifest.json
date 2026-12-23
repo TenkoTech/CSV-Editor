@@ -1,11 +1,26 @@
 {
   "id": "tenko.viewer.csv",
   "name": "CSV Viewer",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Inspect delimited data, choose a delimiter and header row, filter records and sort columns.",
   "runtime": "wasm",
   "component": "plugin.component.wasm",
   "minApiVersion": "1.0.0",
+  "activation": {
+    "fileExtensions": [
+      ".csv"
+    ]
+  },
+  "services": {
+    "required": [
+      "settings",
+      "document"
+    ],
+    "optional": [
+      "undo",
+      "history"
+    ]
+  },
   "capabilities": {
     "publicServices": [
       "folders.read"

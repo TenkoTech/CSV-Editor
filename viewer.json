@@ -1,4 +1,6 @@
 {
+  "activation": {"fileExtensions": [".csv"]},
+  "services": {"required": ["settings", "document"], "optional": ["undo", "history"]},
   "settings": {
     "fields": [
       {
